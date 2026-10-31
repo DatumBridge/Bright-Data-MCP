@@ -5,6 +5,7 @@
 | Method | Path | Purpose |
 |--------|------|---------|
 | GET | `/health` | Liveness JSON |
+| GET | `/register` | Remote gateway install card. No session. Weaver Sync stores the same tools as Setup from `tools/list`. |
 | POST | `/mcp` | Streamable HTTP MCP (protocol `2024-11-05`) |
 
 ## Tool catalog

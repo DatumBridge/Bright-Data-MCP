@@ -55,6 +55,7 @@ Vault `credentials_json`:
 ```bash
 go run ./cmd/api
 # GET  http://localhost:8011/health
+# GET  http://localhost:8011/register
 # POST http://localhost:8011/mcp
 ```
 

@@ -10,7 +10,7 @@ Catalog parity target: [Bright Data MCP tools](https://docs.brightdata.com/produ
 
 | Path | Responsibility |
 |------|----------------|
-| `cmd/api` | Process bootstrap, `/health`, CORS, logging |
+| `cmd/api` | Process bootstrap, `/health`, `/register`, CORS, logging |
 | `internal/mcp` | Session store + JSON-RPC Streamable HTTP |
 | `internal/brightdata` | Credentials + Direct API / datasets / browser client |
 | `internal/tools` | Tool registry, Rapid/Pro/Groups filtering, handlers |

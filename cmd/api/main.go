@@ -46,6 +46,7 @@ func main() {
 		w.Header().Set("Content-Type", "application/json")
 		_, _ = w.Write([]byte(`{"status":"ok","service":"bright-data-mcp"}`))
 	}).Methods("GET")
+	r.HandleFunc("/register", srvMCP.HandleRegister).Methods("GET")
 	r.HandleFunc("/mcp", srvMCP.HandleStreamableHTTP).Methods("POST", "OPTIONS")
 	r.HandleFunc("/mcp/", srvMCP.HandleStreamableHTTP).Methods("POST", "OPTIONS")
 

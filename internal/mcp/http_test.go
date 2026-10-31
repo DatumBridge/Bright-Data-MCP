@@ -33,6 +33,35 @@ func postRPC(t *testing.T, s *mcp.Server, body map[string]interface{}, session s
 	return rr
 }
 
+func TestHandleRegister(t *testing.T) {
+	s := newTestServer()
+	req := httptest.NewRequest(http.MethodGet, "/register", nil)
+	rr := httptest.NewRecorder()
+	s.HandleRegister(rr, req)
+	if rr.Code != 200 {
+		t.Fatalf("status %d body %s", rr.Code, rr.Body.String())
+	}
+	var body map[string]interface{}
+	if err := json.Unmarshal(rr.Body.Bytes(), &body); err != nil {
+		t.Fatal(err)
+	}
+	if body["server_id"] != mcp.ServerName {
+		t.Fatalf("server_id=%v", body["server_id"])
+	}
+	toolsList, ok := body["tools"].([]interface{})
+	if !ok || len(toolsList) < 1 {
+		t.Fatalf("tools=%v", body["tools"])
+	}
+	first, _ := toolsList[0].(map[string]interface{})
+	schema, _ := first["inputSchema"].(map[string]interface{})
+	if schema == nil {
+		t.Fatal("inputSchema required")
+	}
+	if _, ok := schema["x-datumbridge-capabilities"]; !ok {
+		t.Fatal("x-datumbridge-capabilities required on register tools")
+	}
+}
+
 func TestInitializeAndToolsList(t *testing.T) {
 	s := newTestServer()
 	rr := postRPC(t, s, map[string]interface{}{
