@@ -1,5 +1,7 @@
 # Bright Data MCP Server
 
+Weaver web research no longer uses this server. Bright Data blocks Vietnam and some other markets. Publish [`oxylabs-mcp`](../oxylabs-mcp/README.md) and grant `search_engine` / `scrape_as_markdown` from that server instead.
+
 Go MCP **tool-server** aligned with [Bright Data MCP tools](https://docs.brightdata.com/products/mcp-server/tools) (60+ tools).
 
 **mcpServer id:** `bright-data` (aliases: `bright-data-mcp`)
